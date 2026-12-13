@@ -1,0 +1,42 @@
+[package]
+name = "kokkaiide-server"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "kokkaiide_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kokkaiide-server"
+path = "src/main.rs"
+
+[[bin]]
+name = "kokkaiide-ingest"
+path = "src/bin/ingest.rs"
+
+[dependencies]
+kokkaiide-models = { workspace = true }
+kokkaiide-parser = { workspace = true }
+kokkaiide-db = { workspace = true }
+kokkaiide-ai = { workspace = true }
+axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+sqlx = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+regex = { workspace = true }
+lru = { workspace = true }
+parking_lot = { workspace = true }
+urlencoding = { workspace = true }
+
+[dev-dependencies]
+reqwest = { workspace = true }
+tempfile = { workspace = true }

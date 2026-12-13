@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans JP Variable", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #0d1117;
+  --bg-surface: #161b22;
+  --bg-elevated: #1c2128;
+  --bg-hover: #21262d;
+  --bg-active: #262c36;
+  --bg-gutter: #0f141b;
+  --bg-input: #0d1117;
+
+  --border-subtle: #21262d;
+  --border-default: #30363d;
+  --border-strong: #484f58;
+
+  --text-primary: #e6edf3;
+  --text-secondary: #9aa4b2;
+  --text-muted: #6e7681;
+
+  --accent-primary: #58a6ff;
+  --accent-ref: #58a6ff;
+  --accent-ref-bg: rgba(88, 166, 255, 0.12);
+  --accent-ref-border: rgba(88, 166, 255, 0.38);
+
+  --accent-budget: #2dd4bf;
+  --accent-budget-bg: rgba(45, 212, 191, 0.12);
+  --accent-budget-border: rgba(45, 212, 191, 0.36);
+
+  --accent-diet: #f2b749;
+  --accent-diet-bg: rgba(242, 183, 73, 0.12);
+  --accent-diet-border: rgba(242, 183, 73, 0.38);
+
+  --accent-recipient: #bc8cff;
+  --accent-recipient-bg: rgba(188, 140, 255, 0.13);
+  --accent-recipient-border: rgba(188, 140, 255, 0.38);
+
+  --accent-question: #38bdf8;
+  --accent-question-bg: rgba(56, 189, 248, 0.12);
+  --accent-question-border: rgba(56, 189, 248, 0.38);
+
+  --accent-ai: #a78bfa;
+  --accent-ai-bg: rgba(167, 139, 250, 0.14);
+  --accent-ai-border: rgba(167, 139, 250, 0.4);
+
+  --accent-fund: #f0883e;
+  --accent-fund-bg: rgba(240, 136, 62, 0.14);
+  --accent-fund-border: rgba(240, 136, 62, 0.4);
+
+  --accent-def: #e3b341;
+  --accent-def-bg: rgba(227, 179, 65, 0.12);
+
+  --diff-add-bg: rgba(46, 160, 67, 0.14);
+  --diff-add-word: rgba(46, 160, 67, 0.4);
+  --diff-add-text: #3fb950;
+  --diff-del-bg: rgba(248, 81, 73, 0.14);
+  --diff-del-word: rgba(248, 81, 73, 0.4);
+  --diff-del-text: #f85149;
+
+  --line-highlight: rgba(88, 166, 255, 0.11);
+  --line-highlight-border: #58a6ff;
+
+  --note-amber: #f2b749;
+  --note-amber-bg: rgba(242, 183, 73, 0.12);
+  --note-amber-border: rgba(242, 183, 73, 0.44);
+
+  --note-sky: #58a6ff;
+  --note-sky-bg: rgba(88, 166, 255, 0.12);
+  --note-sky-border: rgba(88, 166, 255, 0.44);
+
+  --note-emerald: #3fb950;
+  --note-emerald-bg: rgba(63, 185, 80, 0.12);
+  --note-emerald-border: rgba(63, 185, 80, 0.44);
+
+  --note-rose: #f87171;
+  --note-rose-bg: rgba(248, 113, 113, 0.12);
+  --note-rose-border: rgba(248, 113, 113, 0.44);
+
+  --note-violet: #bc8cff;
+  --note-violet-bg: rgba(188, 140, 255, 0.12);
+  --note-violet-border: rgba(188, 140, 255, 0.44);
+
+  --shadow-popover: 0 16px 40px rgba(1, 4, 9, 0.72), 0 0 0 1px #30363d;
+  --shadow-modal: 0 24px 64px rgba(1, 4, 9, 0.82), 0 0 0 1px #38414b;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #fcfbf7;
+  --bg-surface: #f4f1ea;
+  --bg-elevated: #ffffff;
+  --bg-hover: #ebe7dd;
+  --bg-active: #e2ddd0;
+  --bg-gutter: #f7f5ef;
+  --bg-input: #ffffff;
+
+  --border-subtle: #e7e3d9;
+  --border-default: #d6d0c4;
+  --border-strong: #b6afa0;
+
+  --text-primary: #1a1f26;
+  --text-secondary: #4a5562;
+  --text-muted: #78716c;
+
+  --accent-primary: #0969da;
+  --accent-ref: #0969da;
+  --accent-ref-bg: rgba(9, 105, 218, 0.08);
+  --accent-ref-border: rgba(9, 105, 218, 0.34);
+
+  --accent-budget: #0f766e;
+  --accent-budget-bg: rgba(15, 118, 110, 0.09);
+  --accent-budget-border: rgba(15, 118, 110, 0.34);
+
+  --accent-diet: #b45309;
+  --accent-diet-bg: rgba(180, 83, 9, 0.09);
+  --accent-diet-border: rgba(180, 83, 9, 0.34);
+
+  --accent-recipient: #7c3aed;
+  --accent-recipient-bg: rgba(124, 58, 237, 0.09);
+  --accent-recipient-border: rgba(124, 58, 237, 0.34);
+
+  --accent-question: #0284c7;
+  --accent-question-bg: rgba(2, 132, 199, 0.09);
+  --accent-question-border: rgba(2, 132, 199, 0.34);
+
+  --accent-ai: #6d28d9;
+  --accent-ai-bg: rgba(109, 40, 217, 0.09);
+  --accent-ai-border: rgba(109, 40, 217, 0.34);
+
+  --accent-fund: #c2410c;
+  --accent-fund-bg: rgba(194, 65, 12, 0.09);
+  --accent-fund-border: rgba(194, 65, 12, 0.35);
+
+  --accent-def: #9a6700;
+  --accent-def-bg: rgba(154, 103, 0, 0.09);
+
+  --diff-add-bg: rgba(46, 160, 67, 0.11);
+  --diff-add-word: rgba(46, 160, 67, 0.28);
+  --diff-add-text: #1a7f37;
+  --diff-del-bg: rgba(207, 34, 46, 0.1);
+  --diff-del-word: rgba(207, 34, 46, 0.26);
+  --diff-del-text: #cf222e;
+
+  --line-highlight: rgba(9, 105, 218, 0.08);
+  --line-highlight-border: #0969da;
+
+  --note-amber: #b45309;
+  --note-amber-bg: rgba(217, 119, 6, 0.1);
+  --note-amber-border: rgba(180, 83, 9, 0.42);
+
+  --note-sky: #0369a1;
+  --note-sky-bg: rgba(3, 105, 161, 0.09);
+  --note-sky-border: rgba(3, 105, 161, 0.38);
+
+  --note-emerald: #15803d;
+  --note-emerald-bg: rgba(21, 128, 61, 0.09);
+  --note-emerald-border: rgba(21, 128, 61, 0.38);
+
+  --note-rose: #be123c;
+  --note-rose-bg: rgba(190, 18, 60, 0.09);
+  --note-rose-border: rgba(190, 18, 60, 0.38);
+
+  --note-violet: #7c3aed;
+  --note-violet-bg: rgba(124, 58, 237, 0.09);
+  --note-violet-border: rgba(124, 58, 237, 0.38);
+
+  --shadow-popover: 0 12px 32px rgba(20, 24, 31, 0.16), 0 0 0 1px #d6d0c4;
+  --shadow-modal: 0 24px 64px rgba(20, 24, 31, 0.24), 0 0 0 1px #c8c1b3;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Noto Sans JP Variable", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono-ide {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Monaco", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.kokkai-prose {
+  font-family: "Noto Sans JP Variable", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+  line-height: 1.9;
+  letter-spacing: 0.015em;
+  word-break: break-word;
+}
+
+/* Custom sleek IDE scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Interactive entity highlights in Diet transcripts */
+.entity-project {
+  color: var(--accent-ref);
+  background-color: var(--accent-ref-bg);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--accent-ref) 60%, transparent);
+  border-radius: 3px;
+  padding: 0 3px;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.entity-project:hover {
+  background-color: color-mix(in srgb, var(--accent-ref) 24%, transparent);
+}
+
+.entity-recipient {
+  color: var(--accent-recipient);
+  background-color: var(--accent-recipient-bg);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--accent-recipient) 60%, transparent);
+  border-radius: 3px;
+  padding: 0 3px;
+  cursor: pointer;
+}
+.entity-recipient:hover {
+  background-color: color-mix(in srgb, var(--accent-recipient) 24%, transparent);
+}
+
+.entity-amount {
+  color: var(--accent-budget);
+  background-color: var(--accent-budget-bg);
+  border-bottom: 1px dotted color-mix(in srgb, var(--accent-budget) 65%, transparent);
+  border-radius: 3px;
+  padding: 0 3px;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  font-size: 0.92em;
+}
+
+.entity-law {
+  color: var(--accent-diet);
+  background-color: var(--accent-diet-bg);
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--accent-diet) 65%, transparent);
+  border-radius: 3px;
+  padding: 0 3px;
+  cursor: pointer;
+}
+
+.entity-answer {
+  color: var(--accent-question);
+  background-color: var(--accent-question-bg);
+  border-bottom: 1.5px dashed color-mix(in srgb, var(--accent-question) 65%, transparent);
+  border-radius: 3px;
+  padding: 0 3px;
+  cursor: pointer;
+}
+
+/* Search highlight marks (PGroonga snippet_html <mark>) */
+mark.search-mark,
+.search-snippet mark {
+  background-color: color-mix(in srgb, var(--accent-def) 30%, transparent);
+  color: var(--text-primary);
+  border-radius: 2px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* Diff segment highlights */
+.diff-seg-del {
+  background-color: var(--diff-del-word);
+  border-radius: 2px;
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--diff-del-text) 65%, transparent);
+}
+
+.diff-seg-add {
+  background-color: var(--diff-add-word);
+  border-radius: 2px;
+}
+
+/* Resize handles */
+.resize-handle {
+  width: 4px;
+  cursor: col-resize;
+  background: transparent;
+  transition: background-color 150ms ease;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.resize-handle:hover,
+.resize-handle.dragging {
+  background-color: var(--accent-primary);
+}
+
+.resize-handle-v {
+  height: 4px;
+  cursor: row-resize;
+  background: transparent;
+  transition: background-color 150ms ease;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.resize-handle-v:hover,
+.resize-handle-v.dragging {
+  background-color: var(--accent-primary);
+}

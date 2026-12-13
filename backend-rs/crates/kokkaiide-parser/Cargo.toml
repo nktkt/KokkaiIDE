@@ -1,0 +1,21 @@
+[package]
+name = "kokkaiide-parser"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+kokkaiide-models = { workspace = true }
+regex = { workspace = true }
+aho-corasick = { workspace = true }
+similar = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+csv = { workspace = true }
+rayon = { workspace = true }
+unicode-normalization = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

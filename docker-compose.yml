@@ -1,0 +1,47 @@
+# KokkaiIDE — Docker Compose (PostgreSQL 17 + PGroonga 4)
+#
+# Default host port is 5434 (bound to 127.0.0.1) so it never conflicts with
+# local PostgreSQL (5432) or LawIDE (5433).
+# Override with: POSTGRES_PORT=5435 docker compose up -d postgres
+
+services:
+  postgres:
+    image: groonga/pgroonga:latest-debian-17
+    container_name: kokkaiide-postgres
+    restart: unless-stopped
+    shm_size: 512mb
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kokkaiide}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kokkaiide}
+      POSTGRES_DB: ${POSTGRES_DB:-kokkaiide}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - kokkaiide_pgdata:/var/lib/postgresql/data
+      - ./db/migrations/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+      - ./db/migrations/002_workspace_ai_ux.sql:/docker-entrypoint-initdb.d/002_workspace_ai_ux.sql:ro
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_buffers=512MB"
+      - "-c"
+      - "work_mem=32MB"
+      - "-c"
+      - "maintenance_work_mem=256MB"
+      - "-c"
+      - "effective_cache_size=1536MB"
+      - "-c"
+      - "max_wal_size=2GB"
+      - "-c"
+      - "checkpoint_completion_target=0.9"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kokkaiide} -d ${POSTGRES_DB:-kokkaiide}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+volumes:
+  kokkaiide_pgdata:
+    name: kokkaiide_pgdata

@@ -1,0 +1,48 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Secrets & Local Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.kokkaiide-master.key
+backend-rs/.kokkaiide-master.key
+
+# Downloaded raw open data (RSシステム CSV, NDL 国会会議録 JSONL, 財務省予算書, 質問主意書)
+data/
+/data/
+
+# Rust build artifacts
+backend-rs/target/
+**/target/
+
+# Frontend dependencies & build outputs
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Databases / caches / scratch
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+tmp/
+scratch/
