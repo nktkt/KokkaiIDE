@@ -8,6 +8,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL%2017-PGroonga%204.1-336791?style=flat-square&logo=postgresql&logoColor=white)
 ![React](https://img.shields.io/badge/React%2019-TypeScript%20%2B%20Tailwind%20v4-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Data](https://img.shields.io/badge/Open%20Data-100%25%20Real%20Gov%20Data-2E7D32?style=flat-square)
+![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 </div>
 
@@ -207,6 +208,8 @@ Docker PostgreSQL (`:5434`) + Rust バックエンド (`http://127.0.0.1:8010/`)
 ---
 
 ## データ出典・ライセンス・免責事項
+
+- **ソフトウェアライセンス**: 本リポジトリのソースコードは [MIT License](LICENSE) のもとでオープンソース公開されています。
 
 本アプリケーションは以下の公的オープンデータを利用しています（詳細は [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) を参照）。
 

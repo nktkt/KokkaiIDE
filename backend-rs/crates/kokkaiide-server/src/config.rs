@@ -7,8 +7,8 @@ use std::path::PathBuf;
 pub const DEFAULT_HOST: &str = "127.0.0.1";
 pub const DEFAULT_PORT: u16 = 8010;
 pub const DEFAULT_DATABASE_URL: &str = "postgres://kokkaiide:kokkaiide@127.0.0.1:5434/kokkaiide";
-pub const DEFAULT_DATA_DIR: &str = "/Users/naoki/dev/KokkaiIDE/data";
-pub const DEFAULT_FRONTEND_DIST_DIR: &str = "/Users/naoki/dev/KokkaiIDE/frontend/dist";
+pub const DEFAULT_DATA_DIR: &str = "data";
+pub const DEFAULT_FRONTEND_DIST_DIR: &str = "frontend/dist";
 
 /// Canonical CORS origins for Vite dev (:5174), preview (:4174), and Rust server (:8010).
 pub const CORS_ORIGINS: &[&str] = &[
@@ -37,15 +37,13 @@ impl ServerConfig {
             .unwrap_or(DEFAULT_PORT);
         let database_url =
             env_non_empty("DATABASE_URL").unwrap_or_else(|| DEFAULT_DATABASE_URL.to_string());
-        let data_dir = PathBuf::from(
-            env_non_empty("KOKKAIIDE_DATA_DIR")
-                .or_else(|| env_non_empty("DATA_DIR"))
-                .unwrap_or_else(|| DEFAULT_DATA_DIR.to_string()),
-        );
-        let frontend_dist_dir = PathBuf::from(
-            env_non_empty("FRONTEND_DIST_DIR")
-                .unwrap_or_else(|| DEFAULT_FRONTEND_DIST_DIR.to_string()),
-        );
+        let data_dir = env_non_empty("KOKKAIIDE_DATA_DIR")
+            .or_else(|| env_non_empty("DATA_DIR"))
+            .map(PathBuf::from)
+            .unwrap_or_else(|| resolve_repo_relative(DEFAULT_DATA_DIR));
+        let frontend_dist_dir = env_non_empty("FRONTEND_DIST_DIR")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| resolve_repo_relative(DEFAULT_FRONTEND_DIST_DIR));
 
         Self {
             host,
@@ -62,6 +60,18 @@ impl ServerConfig {
             .parse::<SocketAddr>()
             .map_err(|e| anyhow::anyhow!("Invalid bind address {addr_str:?}: {e}"))
     }
+}
+
+fn resolve_repo_relative(rel: &str) -> PathBuf {
+    let direct = PathBuf::from(rel);
+    if direct.exists() {
+        return direct;
+    }
+    let parent = PathBuf::from("..").join(rel);
+    if parent.exists() {
+        return parent;
+    }
+    direct
 }
 
 fn env_non_empty(key: &str) -> Option<String> {
